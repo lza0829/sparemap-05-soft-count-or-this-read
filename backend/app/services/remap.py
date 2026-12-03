@@ -160,7 +160,7 @@ def read_lba(conn, lba: int, soft: bool = False) -> dict:
             conn.execute("UPDATE blocks SET kind='已坏' WHERE id=?", (block["id"],))
             _trail(conn, media["id"], "软错转硬", lba, block["phys_no"], None, f"累计{soft_hits}")
             _log(conn, media["id"], "读", lba, block["phys_no"], block["payload"], "软错转硬")
-            return read_view(conn, lba)
+            return {**read_view(conn, lba), "soft_hits": soft_hits, "result": "软错转硬"}
         _log(conn, media["id"], "读", lba, block["phys_no"], block["payload"], f"软错{soft_hits}")
         return {**read_view(conn, lba), "soft_hits": soft_hits, "result": "软错"}
     _log(conn, media["id"], "读", lba, mapped["phys_no"], block["payload"] if block else "", "读出")

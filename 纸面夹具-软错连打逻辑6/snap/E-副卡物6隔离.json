@@ -1,0 +1,24 @@
+{
+  "before_phys6": {
+    "phys_no": 6,
+    "kind": "在用",
+    "payload": "副6",
+    "wear": 0,
+    "soft_hits": 0,
+    "lba": 6,
+    "align": "对齐",
+    "generation": 1
+  },
+  "after_phys6": {
+    "phys_no": 6,
+    "kind": "在用",
+    "payload": "副6",
+    "wear": 0,
+    "soft_hits": 0,
+    "lba": 6,
+    "align": "对齐",
+    "generation": 1
+  },
+  "bad_before": [],
+  "bad_after": []
+}

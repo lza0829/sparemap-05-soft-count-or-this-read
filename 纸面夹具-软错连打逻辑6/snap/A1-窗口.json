@@ -1,0 +1,39 @@
+{
+  "step": "A1",
+  "receipt": {
+    "media_id": 1,
+    "lba": 6,
+    "phys_no": 6,
+    "generation": 1,
+    "align": "对齐",
+    "kind": "在用",
+    "payload": "主6",
+    "wear": 0,
+    "soft_hits": 1,
+    "result": "软错"
+  },
+  "window_tag": "A1-软错第1次后",
+  "captured_at": "2026-12-03T02:52:43Z",
+  "bad": [
+    2
+  ],
+  "wear6": {
+    "phys_no": 6,
+    "kind": "在用",
+    "wear": 0,
+    "soft_hits": 1,
+    "payload": "主6",
+    "wear_limit": 5
+  },
+  "face6": {
+    "phys_no": 6,
+    "kind": "在用",
+    "payload": "主6",
+    "wear": 0,
+    "soft_hits": 1,
+    "lba": 6,
+    "align": "对齐",
+    "generation": 1
+  },
+  "new_trail": []
+}

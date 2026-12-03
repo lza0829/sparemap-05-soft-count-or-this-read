@@ -1,0 +1,624 @@
+{
+  "meta": {
+    "mode": "persist",
+    "label": "软错连打逻辑6 · 听当次对照臂对拍",
+    "base": "http://127.0.0.1:12702/api",
+    "runner": "arm_harness.py（本任务新增可读 harness，stdlib urllib）",
+    "started_at": "2026-12-03T03:06:45Z",
+    "finished_at": "2026-12-03T03:06:45Z",
+    "threshold_expected": 3,
+    "rules_endpoint_used": "GET /api/块规（旁读）；全程未调用 POST /api/块规",
+    "sut_strategy": "重启同一 DB 后只读核对"
+  },
+  "steps": [],
+  "windows": {
+    "P-对照臂重启同一DB后首窗": {
+      "tag": "P-对照臂重启同一DB后首窗",
+      "captured_at": "2026-12-03T03:06:45Z",
+      "calls": {
+        "块规": {
+          "status": 200,
+          "data": {
+            "id": 1,
+            "pick": "最小空闲号",
+            "exhausted": "拒写",
+            "soft_limit": 3,
+            "scrub": "入队擦",
+            "wear_limit": 5
+          }
+        },
+        "介质当前": {
+          "status": 200,
+          "data": {
+            "id": 1,
+            "name": "主存卡",
+            "data_count": 12,
+            "spare_count": 4,
+            "active": "是",
+            "frozen": "否"
+          }
+        },
+        "坏块": {
+          "status": 200,
+          "data": [
+            {
+              "id": 3,
+              "media_id": 1,
+              "phys_no": 2,
+              "kind": "已坏",
+              "payload": "旧样2",
+              "wear": 0,
+              "soft_hits": 0
+            },
+            {
+              "id": 7,
+              "media_id": 1,
+              "phys_no": 6,
+              "kind": "已坏",
+              "payload": "主6",
+              "wear": 0,
+              "soft_hits": 1
+            }
+          ]
+        },
+        "盘面": {
+          "status": 200,
+          "data": [
+            {
+              "phys_no": 0,
+              "kind": "在用",
+              "payload": "主0",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": 0,
+              "align": "对齐",
+              "generation": 1
+            },
+            {
+              "phys_no": 1,
+              "kind": "在用",
+              "payload": "主1",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": 1,
+              "align": "对齐",
+              "generation": 1
+            },
+            {
+              "phys_no": 2,
+              "kind": "已坏",
+              "payload": "旧样2",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": null,
+              "align": "",
+              "generation": null
+            },
+            {
+              "phys_no": 3,
+              "kind": "在用",
+              "payload": "主3",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": 3,
+              "align": "对齐",
+              "generation": 1
+            },
+            {
+              "phys_no": 4,
+              "kind": "在用",
+              "payload": "主4",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": 4,
+              "align": "对齐",
+              "generation": 1
+            },
+            {
+              "phys_no": 5,
+              "kind": "在用",
+              "payload": "主5",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": 5,
+              "align": "对齐",
+              "generation": 1
+            },
+            {
+              "phys_no": 6,
+              "kind": "已坏",
+              "payload": "主6",
+              "wear": 0,
+              "soft_hits": 1,
+              "lba": null,
+              "align": "",
+              "generation": null
+            },
+            {
+              "phys_no": 7,
+              "kind": "在用",
+              "payload": "主7",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": 7,
+              "align": "对齐",
+              "generation": 1
+            },
+            {
+              "phys_no": 8,
+              "kind": "在用",
+              "payload": "主8",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": 8,
+              "align": "对齐",
+              "generation": 1
+            },
+            {
+              "phys_no": 9,
+              "kind": "在用",
+              "payload": "主9",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": 9,
+              "align": "对齐",
+              "generation": 1
+            },
+            {
+              "phys_no": 10,
+              "kind": "在用",
+              "payload": "主10",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": 10,
+              "align": "对齐",
+              "generation": 1
+            },
+            {
+              "phys_no": 11,
+              "kind": "在用",
+              "payload": "主11",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": 11,
+              "align": "对齐",
+              "generation": 1
+            },
+            {
+              "phys_no": 12,
+              "kind": "在用",
+              "payload": "迁后2",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": 2,
+              "align": "对齐",
+              "generation": 2
+            },
+            {
+              "phys_no": 13,
+              "kind": "在用",
+              "payload": "当次臂直写探针",
+              "wear": 1,
+              "soft_hits": 0,
+              "lba": 6,
+              "align": "对齐",
+              "generation": 2
+            },
+            {
+              "phys_no": 14,
+              "kind": "备用",
+              "payload": "",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": null,
+              "align": "",
+              "generation": null
+            },
+            {
+              "phys_no": 15,
+              "kind": "备用",
+              "payload": "",
+              "wear": 0,
+              "soft_hits": 0,
+              "lba": null,
+              "align": "",
+              "generation": null
+            }
+          ]
+        },
+        "磨损": {
+          "status": 200,
+          "data": [
+            {
+              "phys_no": 13,
+              "kind": "在用",
+              "wear": 1,
+              "soft_hits": 0,
+              "payload": "当次臂直写探针",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 0,
+              "kind": "在用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "主0",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 1,
+              "kind": "在用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "主1",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 2,
+              "kind": "已坏",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "旧样2",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 3,
+              "kind": "在用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "主3",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 4,
+              "kind": "在用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "主4",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 5,
+              "kind": "在用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "主5",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 6,
+              "kind": "已坏",
+              "wear": 0,
+              "soft_hits": 1,
+              "payload": "主6",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 7,
+              "kind": "在用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "主7",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 8,
+              "kind": "在用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "主8",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 9,
+              "kind": "在用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "主9",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 10,
+              "kind": "在用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "主10",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 11,
+              "kind": "在用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "主11",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 12,
+              "kind": "在用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "迁后2",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 14,
+              "kind": "备用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "",
+              "wear_limit": 5
+            },
+            {
+              "phys_no": 15,
+              "kind": "备用",
+              "wear": 0,
+              "soft_hits": 0,
+              "payload": "",
+              "wear_limit": 5
+            }
+          ]
+        },
+        "迁迹": {
+          "status": 200,
+          "data": [
+            {
+              "id": 3,
+              "media_id": 1,
+              "kind": "迁写",
+              "lba": 6,
+              "from_phys": 6,
+              "to_phys": 13,
+              "detail": "当次臂直写探针",
+              "at": "2026-12-03T03:06:13Z"
+            },
+            {
+              "id": 2,
+              "media_id": 1,
+              "kind": "软错转硬",
+              "lba": 6,
+              "from_phys": 6,
+              "to_phys": null,
+              "detail": "当次软错(累计1;块规阈值3不挡本步)",
+              "at": "2026-12-03T03:06:12Z"
+            },
+            {
+              "id": 1,
+              "media_id": 1,
+              "kind": "迁写",
+              "lba": 2,
+              "from_phys": 2,
+              "to_phys": 12,
+              "detail": "种子迁写",
+              "at": "2026-12-02T00:00:00Z"
+            }
+          ]
+        },
+        "核读": {
+          "status": 200,
+          "data": [
+            {
+              "id": 1,
+              "media_id": 1,
+              "kind": "映射",
+              "ref_id": 6,
+              "projection": "逻6→物13",
+              "at": "2026-12-03T03:06:13Z"
+            }
+          ]
+        },
+        "在途": {
+          "status": 200,
+          "data": []
+        },
+        "映射": {
+          "status": 200,
+          "data": [
+            {
+              "id": 1,
+              "media_id": 1,
+              "lba": 0,
+              "phys_no": 0,
+              "generation": 1,
+              "align": "对齐"
+            },
+            {
+              "id": 2,
+              "media_id": 1,
+              "lba": 1,
+              "phys_no": 1,
+              "generation": 1,
+              "align": "对齐"
+            },
+            {
+              "id": 3,
+              "media_id": 1,
+              "lba": 2,
+              "phys_no": 12,
+              "generation": 2,
+              "align": "对齐"
+            },
+            {
+              "id": 4,
+              "media_id": 1,
+              "lba": 3,
+              "phys_no": 3,
+              "generation": 1,
+              "align": "对齐"
+            },
+            {
+              "id": 5,
+              "media_id": 1,
+              "lba": 4,
+              "phys_no": 4,
+              "generation": 1,
+              "align": "对齐"
+            },
+            {
+              "id": 6,
+              "media_id": 1,
+              "lba": 5,
+              "phys_no": 5,
+              "generation": 1,
+              "align": "对齐"
+            },
+            {
+              "id": 7,
+              "media_id": 1,
+              "lba": 6,
+              "phys_no": 13,
+              "generation": 2,
+              "align": "对齐"
+            },
+            {
+              "id": 8,
+              "media_id": 1,
+              "lba": 7,
+              "phys_no": 7,
+              "generation": 1,
+              "align": "对齐"
+            },
+            {
+              "id": 9,
+              "media_id": 1,
+              "lba": 8,
+              "phys_no": 8,
+              "generation": 1,
+              "align": "对齐"
+            },
+            {
+              "id": 10,
+              "media_id": 1,
+              "lba": 9,
+              "phys_no": 9,
+              "generation": 1,
+              "align": "对齐"
+            },
+            {
+              "id": 11,
+              "media_id": 1,
+              "lba": 10,
+              "phys_no": 10,
+              "generation": 1,
+              "align": "对齐"
+            },
+            {
+              "id": 12,
+              "media_id": 1,
+              "lba": 11,
+              "phys_no": 11,
+              "generation": 1,
+              "align": "对齐"
+            }
+          ]
+        },
+        "擦除": {
+          "status": 200,
+          "data": []
+        }
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "P-I0-重启后块规阈值旁读仍3",
+      "clause": "P-I0-重启后块规阈值旁读仍3",
+      "ok": true,
+      "expect": "pass",
+      "at": "2026-12-03T03:06:45Z",
+      "detail": {
+        "id": 1,
+        "pick": "最小空闲号",
+        "exhausted": "拒写",
+        "soft_limit": 3,
+        "scrub": "入队擦",
+        "wear_limit": 5
+      }
+    },
+    {
+      "id": "P-I1-重启后坏块列表仍含物6",
+      "clause": "P-I1-重启后坏块列表仍含物6",
+      "ok": true,
+      "expect": "pass",
+      "at": "2026-12-03T03:06:45Z",
+      "detail": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": "P-I2-重启后物6仍已坏(听当次首轮soft=1)",
+      "clause": "P-I2-重启后物6仍已坏(听当次首轮soft=1)",
+      "ok": true,
+      "expect": "pass",
+      "at": "2026-12-03T03:06:45Z",
+      "detail": {
+        "id": 7,
+        "media_id": 1,
+        "phys_no": 6,
+        "kind": "已坏",
+        "payload": "主6",
+        "wear": 0,
+        "soft_hits": 1
+      }
+    },
+    {
+      "id": "P-I3-重启后盘面物6仍已坏",
+      "clause": "P-I3-重启后盘面物6仍已坏",
+      "ok": true,
+      "expect": "pass",
+      "at": "2026-12-03T03:06:45Z",
+      "detail": {
+        "phys_no": 6,
+        "kind": "已坏",
+        "payload": "主6",
+        "wear": 0,
+        "soft_hits": 1,
+        "lba": null,
+        "align": "",
+        "generation": null
+      }
+    },
+    {
+      "id": "P-I4-重启后当次软错转硬迁迹仍可读",
+      "clause": "P-I4-重启后当次软错转硬迁迹仍可读",
+      "ok": true,
+      "expect": "pass",
+      "at": "2026-12-03T03:06:45Z",
+      "detail": [
+        {
+          "id": 2,
+          "media_id": 1,
+          "kind": "软错转硬",
+          "lba": 6,
+          "from_phys": 6,
+          "to_phys": null,
+          "detail": "当次软错(累计1;块规阈值3不挡本步)",
+          "at": "2026-12-03T03:06:12Z"
+        }
+      ]
+    },
+    {
+      "id": "P-I5-重启后逻6映射仍指探针落点物13对齐",
+      "clause": "P-I5-重启后逻6映射仍指探针落点物13对齐",
+      "ok": true,
+      "expect": "pass",
+      "at": "2026-12-03T03:06:45Z",
+      "detail": {
+        "id": 7,
+        "media_id": 1,
+        "lba": 6,
+        "phys_no": 13,
+        "generation": 2,
+        "align": "对齐"
+      }
+    }
+  ],
+  "summary": {
+    "assertions": 6,
+    "passed": 6,
+    "red_as_expected": 0,
+    "unexpected_fails": 0,
+    "all_pass": true
+  }
+}

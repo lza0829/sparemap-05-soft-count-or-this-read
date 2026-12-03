@@ -1,0 +1,46 @@
+{
+  "clear_response": {
+    "id": 6,
+    "media_id": 1,
+    "phys_no": 5,
+    "kind": "在用",
+    "payload": "主5",
+    "wear": 0,
+    "soft_hits": 0
+  },
+  "rehit_receipt": {
+    "media_id": 1,
+    "lba": 5,
+    "phys_no": 5,
+    "generation": 1,
+    "align": "对齐",
+    "kind": "在用",
+    "payload": "主5",
+    "wear": 0,
+    "soft_hits": 1,
+    "result": "软错"
+  },
+  "face5": {
+    "phys_no": 5,
+    "kind": "在用",
+    "payload": "主5",
+    "wear": 0,
+    "soft_hits": 1,
+    "lba": 5,
+    "align": "对齐",
+    "generation": 1
+  },
+  "wear5": {
+    "phys_no": 5,
+    "kind": "在用",
+    "wear": 0,
+    "soft_hits": 1,
+    "payload": "主5",
+    "wear_limit": 5
+  },
+  "bad": [
+    2,
+    6
+  ],
+  "captured_at": "2026-12-03T02:53:45Z"
+}

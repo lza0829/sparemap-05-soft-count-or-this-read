@@ -1,0 +1,191 @@
+{
+  "at": "2026-12-03T02:55:57Z",
+  "all_ok": true,
+  "checks": [
+    {
+      "id": "G0-题头阈值旁读=3且未被修改",
+      "ok": true,
+      "detail": {
+        "id": 1,
+        "pick": "最小空闲号",
+        "exhausted": "拒写",
+        "soft_limit": 3,
+        "scrub": "入队擦",
+        "wear_limit": 5
+      }
+    },
+    {
+      "id": "G0-基线坏块只有种子旧坏物2",
+      "ok": true,
+      "detail": [
+        {
+          "id": 3,
+          "media_id": 1,
+          "phys_no": 2,
+          "kind": "已坏",
+          "payload": "旧样2",
+          "wear": 0,
+          "soft_hits": 0
+        }
+      ]
+    },
+    {
+      "id": "G-S1-第1次软错读按次计数",
+      "ok": true,
+      "detail": {
+        "soft_hits": 1,
+        "kind": "在用",
+        "result": "软错"
+      }
+    },
+    {
+      "id": "G-S2-第2次软错读按次计数",
+      "ok": true,
+      "detail": {
+        "soft_hits": 2,
+        "kind": "在用",
+        "result": "软错"
+      }
+    },
+    {
+      "id": "G-S3-第3次软错读按次计数",
+      "ok": true,
+      "detail": {
+        "soft_hits": 3,
+        "kind": "已坏",
+        "result": "软错转硬"
+      }
+    },
+    {
+      "id": "G-BAD-达阈同窗坏块列表=[物2,物6]且物6软3",
+      "ok": true,
+      "detail": [
+        {
+          "id": 3,
+          "media_id": 1,
+          "phys_no": 2,
+          "kind": "已坏",
+          "payload": "旧样2",
+          "wear": 0,
+          "soft_hits": 0
+        },
+        {
+          "id": 7,
+          "media_id": 1,
+          "phys_no": 6,
+          "kind": "已坏",
+          "payload": "主6",
+          "wear": 0,
+          "soft_hits": 3
+        }
+      ]
+    },
+    {
+      "id": "G-WEAR-磨损旁读软错列物6=3/状态已坏",
+      "ok": true,
+      "detail": {
+        "phys_no": 6,
+        "kind": "已坏",
+        "wear": 0,
+        "soft_hits": 3,
+        "payload": "主6",
+        "wear_limit": 5
+      }
+    },
+    {
+      "id": "G-FACE-盘面物6=已坏/软3/逻6/对齐/主6",
+      "ok": true,
+      "detail": {
+        "phys_no": 6,
+        "kind": "已坏",
+        "payload": "主6",
+        "wear": 0,
+        "soft_hits": 3,
+        "lba": 6,
+        "align": "对齐",
+        "generation": 1
+      }
+    },
+    {
+      "id": "G-TRAIL-迁迹硬标事件唯一且明细累计3",
+      "ok": true,
+      "detail": [
+        {
+          "id": 2,
+          "media_id": 1,
+          "kind": "软错转硬",
+          "lba": 6,
+          "from_phys": 6,
+          "to_phys": null,
+          "detail": "累计3",
+          "at": "2026-12-03T02:55:56Z"
+        }
+      ]
+    },
+    {
+      "id": "G-VERIFY-核读册面逻6=物6·对齐·主6且全投影无已坏",
+      "ok": true,
+      "detail": {
+        "proj6": [
+          {
+            "id": 7,
+            "media_id": 1,
+            "kind": "册面",
+            "ref_id": 6,
+            "projection": "物6·对齐·主6",
+            "at": "2026-12-03T02:55:56Z"
+          }
+        ],
+        "count": 12,
+        "bad_word_in_any": []
+      }
+    },
+    {
+      "id": "G-A4-达标后普通读落点物6且soft仍3且无result判词",
+      "ok": true,
+      "detail": {
+        "media_id": 1,
+        "lba": 6,
+        "phys_no": 6,
+        "generation": 1,
+        "align": "对齐",
+        "kind": "已坏",
+        "payload": "主6",
+        "wear": 0,
+        "soft_hits": 3
+      }
+    },
+    {
+      "id": "G-W4-普通读后同窗坏块/磨损/盘面与W3一致",
+      "ok": true,
+      "detail": {
+        "bad4": [
+          [
+            2,
+            0
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "G-TRAIL4-普通读未新增硬标迁迹(仍仅1条)",
+      "ok": true,
+      "detail": [
+        {
+          "id": 2,
+          "media_id": 1,
+          "kind": "软错转硬",
+          "lba": 6,
+          "from_phys": 6,
+          "to_phys": null,
+          "detail": "累计3",
+          "at": "2026-12-03T02:55:56Z"
+        }
+      ]
+    }
+  ]
+}

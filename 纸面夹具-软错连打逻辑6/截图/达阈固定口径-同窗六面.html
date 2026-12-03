@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>软错连打逻辑6 · 达阈固定口径同窗快照</title>
+<style>
+:root{--ink:#f3e6cf;--brass:#e2b15a;--oxide:#e25b32;--good:#7dcea0;--spare:#8eb4d6;--bad:#e25b32;
+--slate:#141a24;--panel:#1c2433;--line:#3a4558;}
+body{margin:0;background:var(--slate);color:var(--ink);font-family:"SimHei","Microsoft YaHei",sans-serif;padding:28px;}
+h1{color:var(--brass);font-size:26px;margin:0 0 6px;} h2{font-size:20px;margin:26px 0 10px;color:var(--ink);}
+.meta{color:#a8b2c4;font-size:13px;line-height:1.8;}
+.cal{background:var(--panel);border:1px solid var(--oxide);border-left:6px solid var(--oxide);border-radius:10px;
+padding:12px 16px;margin:14px 0;font-size:14px;line-height:1.8;}
+table{width:100%;border-collapse:collapse;font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--panel);}
+th,td{border-bottom:1px solid var(--line);text-align:left;padding:8px 6px;} th{color:var(--brass);}
+tr.hl{background:#3a1c18;} tr.hl td{color:#ffb4a2;font-weight:700;}
+tr.ok td:nth-child(2){color:var(--good);} tr.no td:nth-child(2){color:var(--oxide);}
+.bad{color:var(--oxide);font-weight:700;}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(72px,1fr));gap:8px;}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:78px;
+font-family:ui-monospace,monospace;font-size:12px;}
+.cell b{display:block;font-size:14px;margin-bottom:4px;}
+.kind-在用{box-shadow:inset 0 0 0 2px var(--good);} .kind-备用{box-shadow:inset 0 0 0 2px var(--spare);}
+.kind-已坏{box-shadow:inset 0 0 0 2px var(--bad);} .kind-落空{box-shadow:inset 0 0 0 2px #c9b48a;}
+.kind-残留{box-shadow:inset 0 0 0 2px #b9a06a;}
+.hlcell{outline:3px solid var(--oxide);}
+code{white-space:pre-wrap;word-break:break-all;}
+img{max-width:100%;border:1px solid var(--line);border-radius:10px;margin:10px 0;}
+</style></head><body>
+<h1>软错连打逻辑6 · 达阈瞬间固定口径 · 同一刷新窗快照</h1>
+<div class="meta">采集时刻 2026-12-03T02:55:55Z ｜ http://127.0.0.1:7700（ui_serve.js：dist 静态 + /api 代理） ｜ http://127.0.0.1:12701（SPAREMAP_DB=/tmp/ui-demo/sparemap.db 全新种子）<br>
+块规 soft_limit=<b style="color:var(--oxide)">3</b>（题头阈值，未修改）；
+wear_limit=5；裁决听法：累计软错次数达阈值 3 才标已坏。<br>
+本页由 render_shots.py 从真实 HTTP 响应生成；配套 PNG 为同数据按前端样式重绘的固定口径图。</div>
+<div class="cal">口径：逻6 三次「软错读」按次计数 1→2→3；第3笔当笔 soft_hits=3≥3 → kind=已坏 + 迁迹「软错转硬·累计3」；
+同窗 GET /坏块 出现物6；随后一次普通「读出」只验落点（物6），soft_hits 保持 3。</div>
+
+<h2>① 读写回执按次台账（对应图 04）</h2>
+<table><thead><tr><th>点击</th><th>时刻(UTC)</th><th>lba</th><th>phys</th><th>代</th><th>状态</th><th>对齐</th><th>载荷</th><th>soft_hits</th><th>result</th></tr></thead>
+<tbody><tr><td>软错读#1</td><td>2026-12-03T02:55:55Z</td><td>6</td><td>6</td><td>1</td><td>在用</td><td>对齐</td><td>主6</td><td class=''>1</td><td>软错</td></tr><tr><td>软错读#2</td><td>2026-12-03T02:55:56Z</td><td>6</td><td>6</td><td>1</td><td>在用</td><td>对齐</td><td>主6</td><td class=''>2</td><td>软错</td></tr><tr><td>软错读#3</td><td>2026-12-03T02:55:56Z</td><td>6</td><td>6</td><td>1</td><td>已坏</td><td>对齐</td><td>主6</td><td class='bad'>3</td><td>软错转硬</td></tr><tr><td>读出(普通)</td><td>2026-12-03T02:55:56Z</td><td>6</td><td>6</td><td>1</td><td>已坏</td><td>对齐</td><td>主6</td><td class=''>3</td><td>（普通读出，无 result）</td></tr></tbody></table>
+
+<h2>② 达阈同窗坏块列表（固定截图口径，对应图 01）</h2>
+<table><thead><tr><th>物理号</th><th>软错</th><th>块上数据</th></tr></thead><tbody><tr class=''><td>物2</td><td>0</td><td>旧样2</td></tr><tr class='hl'><td>物6</td><td>3</td><td>主6</td></tr></tbody></table>
+
+<h2>③ 磨损旁读 · 软错列（对应图 02）</h2>
+<table><thead><tr><th>物理号</th><th>状态</th><th>磨损</th><th>阈值</th><th>软错</th></tr></thead><tbody><tr class=''><td>物0</td><td>在用</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物1</td><td>在用</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物2</td><td>已坏</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物3</td><td>在用</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物4</td><td>在用</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物5</td><td>在用</td><td>0</td><td>5</td><td>0</td></tr><tr class='hl'><td>物6</td><td>已坏</td><td>0</td><td>5</td><td>3</td></tr><tr class=''><td>物7</td><td>在用</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物8</td><td>在用</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物9</td><td>在用</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物10</td><td>在用</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物11</td><td>在用</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物12</td><td>在用</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物13</td><td>备用</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物14</td><td>备用</td><td>0</td><td>5</td><td>0</td></tr><tr class=''><td>物15</td><td>备用</td><td>0</td><td>5</td><td>0</td></tr></tbody></table>
+
+<h2>④ 盘面格子（对应图 03）</h2>
+<div class="grid"><div class='cell kind-在用 '><b>物0</b><div>在用</div><div>逻0</div><div>磨0 · 软0</div><div>主0</div></div><div class='cell kind-在用 '><b>物1</b><div>在用</div><div>逻1</div><div>磨0 · 软0</div><div>主1</div></div><div class='cell kind-已坏 '><b>物2</b><div>已坏</div><div>无映射</div><div>磨0 · 软0</div><div>旧样2</div></div><div class='cell kind-在用 '><b>物3</b><div>在用</div><div>逻3</div><div>磨0 · 软0</div><div>主3</div></div><div class='cell kind-在用 '><b>物4</b><div>在用</div><div>逻4</div><div>磨0 · 软0</div><div>主4</div></div><div class='cell kind-在用 '><b>物5</b><div>在用</div><div>逻5</div><div>磨0 · 软0</div><div>主5</div></div><div class='cell kind-已坏 hlcell'><b>物6</b><div>已坏</div><div>逻6</div><div>磨0 · 软3</div><div>主6</div></div><div class='cell kind-在用 '><b>物7</b><div>在用</div><div>逻7</div><div>磨0 · 软0</div><div>主7</div></div><div class='cell kind-在用 '><b>物8</b><div>在用</div><div>逻8</div><div>磨0 · 软0</div><div>主8</div></div><div class='cell kind-在用 '><b>物9</b><div>在用</div><div>逻9</div><div>磨0 · 软0</div><div>主9</div></div><div class='cell kind-在用 '><b>物10</b><div>在用</div><div>逻10</div><div>磨0 · 软0</div><div>主10</div></div><div class='cell kind-在用 '><b>物11</b><div>在用</div><div>逻11</div><div>磨0 · 软0</div><div>主11</div></div><div class='cell kind-在用 '><b>物12</b><div>在用</div><div>逻2</div><div>磨0 · 软0</div><div>迁后2</div></div><div class='cell kind-备用 '><b>物13</b><div>备用</div><div>无映射</div><div>磨0 · 软0</div><div>空</div></div><div class='cell kind-备用 '><b>物14</b><div>备用</div><div>无映射</div><div>磨0 · 软0</div><div>空</div></div><div class='cell kind-备用 '><b>物15</b><div>备用</div><div>无映射</div><div>磨0 · 软0</div><div>空</div></div></div>
+
+<h2>⑤ 迁迹（对应图 05）</h2>
+<table><thead><tr><th>种类</th><th>逻辑号</th><th>从</th><th>到</th><th>说明</th><th>时间</th></tr></thead><tbody><tr class='hl'><td>软错转硬</td><td>6</td><td>物6</td><td></td><td>累计3</td><td>2026-12-03T02:55:56Z</td></tr><tr class=''><td>迁写</td><td>2</td><td>物2</td><td>物12</td><td>种子迁写</td><td>2026-12-02T00:00:00Z</td></tr></tbody></table>
+
+<h2>⑥ 核读册面投影（对应图 06）</h2>
+<table><thead><tr><th>种类</th><th>引用</th><th>投影</th><th>时间</th></tr></thead><tbody><tr class=''><td>册面</td><td>11</td><td>物11·对齐·主11</td><td>2026-12-03T02:55:56Z</td></tr><tr class=''><td>册面</td><td>10</td><td>物10·对齐·主10</td><td>2026-12-03T02:55:56Z</td></tr><tr class=''><td>册面</td><td>9</td><td>物9·对齐·主9</td><td>2026-12-03T02:55:56Z</td></tr><tr class=''><td>册面</td><td>8</td><td>物8·对齐·主8</td><td>2026-12-03T02:55:56Z</td></tr><tr class=''><td>册面</td><td>7</td><td>物7·对齐·主7</td><td>2026-12-03T02:55:56Z</td></tr><tr class='hl'><td>册面</td><td>6</td><td>物6·对齐·主6</td><td>2026-12-03T02:55:56Z</td></tr><tr class=''><td>册面</td><td>5</td><td>物5·对齐·主5</td><td>2026-12-03T02:55:56Z</td></tr><tr class=''><td>册面</td><td>4</td><td>物4·对齐·主4</td><td>2026-12-03T02:55:56Z</td></tr><tr class=''><td>册面</td><td>3</td><td>物3·对齐·主3</td><td>2026-12-03T02:55:56Z</td></tr><tr class=''><td>册面</td><td>2</td><td>物12·对齐·迁后2</td><td>2026-12-03T02:55:56Z</td></tr><tr class=''><td>册面</td><td>1</td><td>物1·对齐·主1</td><td>2026-12-03T02:55:56Z</td></tr><tr class=''><td>册面</td><td>0</td><td>物0·对齐·主0</td><td>2026-12-03T02:55:56Z</td></tr></tbody></table>
+
+<h2>⑦ 渲染器不变量核对（13/13 PASS）</h2>
+<table><thead><tr><th>编号</th><th>结果</th><th>明细</th></tr></thead><tbody><tr class='ok'><td>G0-题头阈值旁读=3且未被修改</td><td>PASS</td><td><code>{&quot;id&quot;: 1, &quot;pick&quot;: &quot;最小空闲号&quot;, &quot;exhausted&quot;: &quot;拒写&quot;, &quot;soft_limit&quot;: 3, &quot;scrub&quot;: &quot;入队擦&quot;, &quot;wear_limit&quot;: 5}</code></td></tr><tr class='ok'><td>G0-基线坏块只有种子旧坏物2</td><td>PASS</td><td><code>[{&quot;id&quot;: 3, &quot;media_id&quot;: 1, &quot;phys_no&quot;: 2, &quot;kind&quot;: &quot;已坏&quot;, &quot;payload&quot;: &quot;旧样2&quot;, &quot;wear&quot;: 0, &quot;soft_hits&quot;: 0}]</code></td></tr><tr class='ok'><td>G-S1-第1次软错读按次计数</td><td>PASS</td><td><code>{&quot;soft_hits&quot;: 1, &quot;kind&quot;: &quot;在用&quot;, &quot;result&quot;: &quot;软错&quot;}</code></td></tr><tr class='ok'><td>G-S2-第2次软错读按次计数</td><td>PASS</td><td><code>{&quot;soft_hits&quot;: 2, &quot;kind&quot;: &quot;在用&quot;, &quot;result&quot;: &quot;软错&quot;}</code></td></tr><tr class='ok'><td>G-S3-第3次软错读按次计数</td><td>PASS</td><td><code>{&quot;soft_hits&quot;: 3, &quot;kind&quot;: &quot;已坏&quot;, &quot;result&quot;: &quot;软错转硬&quot;}</code></td></tr><tr class='ok'><td>G-BAD-达阈同窗坏块列表=[物2,物6]且物6软3</td><td>PASS</td><td><code>[{&quot;id&quot;: 3, &quot;media_id&quot;: 1, &quot;phys_no&quot;: 2, &quot;kind&quot;: &quot;已坏&quot;, &quot;payload&quot;: &quot;旧样2&quot;, &quot;wear&quot;: 0, &quot;soft_hits&quot;: 0}, {&quot;id&quot;: 7, &quot;media_id&quot;: 1, &quot;phys_no&quot;: 6, &quot;kind&quot;: &quot;已坏&quot;, &quot;payload&quot;: &quot;主6&quot;, &quot;wear&quot;: 0, &quot;soft_hits&quot;: 3}]</code></td></tr><tr class='ok'><td>G-WEAR-磨损旁读软错列物6=3/状态已坏</td><td>PASS</td><td><code>{&quot;phys_no&quot;: 6, &quot;kind&quot;: &quot;已坏&quot;, &quot;wear&quot;: 0, &quot;soft_hits&quot;: 3, &quot;payload&quot;: &quot;主6&quot;, &quot;wear_limit&quot;: 5}</code></td></tr><tr class='ok'><td>G-FACE-盘面物6=已坏/软3/逻6/对齐/主6</td><td>PASS</td><td><code>{&quot;phys_no&quot;: 6, &quot;kind&quot;: &quot;已坏&quot;, &quot;payload&quot;: &quot;主6&quot;, &quot;wear&quot;: 0, &quot;soft_hits&quot;: 3, &quot;lba&quot;: 6, &quot;align&quot;: &quot;对齐&quot;, &quot;generation&quot;: 1}</code></td></tr><tr class='ok'><td>G-TRAIL-迁迹硬标事件唯一且明细累计3</td><td>PASS</td><td><code>[{&quot;id&quot;: 2, &quot;media_id&quot;: 1, &quot;kind&quot;: &quot;软错转硬&quot;, &quot;lba&quot;: 6, &quot;from_phys&quot;: 6, &quot;to_phys&quot;: null, &quot;detail&quot;: &quot;累计3&quot;, &quot;at&quot;: &quot;2026-12-03T02:55:56Z&quot;}]</code></td></tr><tr class='ok'><td>G-VERIFY-核读册面逻6=物6·对齐·主6且全投影无已坏</td><td>PASS</td><td><code>{&quot;proj6&quot;: [{&quot;id&quot;: 7, &quot;media_id&quot;: 1, &quot;kind&quot;: &quot;册面&quot;, &quot;ref_id&quot;: 6, &quot;projection&quot;: &quot;物6·对齐·主6&quot;, &quot;at&quot;: &quot;2026-12-03T02:55:56Z&quot;}], &quot;count&quot;: 12, &quot;bad_word_in_any&quot;: []}</code></td></tr><tr class='ok'><td>G-A4-达标后普通读落点物6且soft仍3且无result判词</td><td>PASS</td><td><code>{&quot;media_id&quot;: 1, &quot;lba&quot;: 6, &quot;phys_no&quot;: 6, &quot;generation&quot;: 1, &quot;align&quot;: &quot;对齐&quot;, &quot;kind&quot;: &quot;已坏&quot;, &quot;payload&quot;: &quot;主6&quot;, &quot;wear&quot;: 0, &quot;soft_hits&quot;: 3}</code></td></tr><tr class='ok'><td>G-W4-普通读后同窗坏块/磨损/盘面与W3一致</td><td>PASS</td><td><code>{&quot;bad4&quot;: [[2, 0], [6, 3]]}</code></td></tr><tr class='ok'><td>G-TRAIL4-普通读未新增硬标迁迹(仍仅1条)</td><td>PASS</td><td><code>[{&quot;id&quot;: 2, &quot;media_id&quot;: 1, &quot;kind&quot;: &quot;软错转硬&quot;, &quot;lba&quot;: 6, &quot;from_phys&quot;: 6, &quot;to_phys&quot;: null, &quot;detail&quot;: &quot;累计3&quot;, &quot;at&quot;: &quot;2026-12-03T02:55:56Z&quot;}]</code></td></tr></tbody></table>
+
+<h2>固定口径 PNG</h2>
+<img src="01-达阈瞬间-坏块列表-固定口径.png" alt="坏块列表固定口径">
+<img src="02-磨损旁读-软错列.png" alt="磨损软错列">
+<img src="03-盘面-物6格子.png" alt="盘面">
+<img src="04-读写回执-连打按次.png" alt="回执">
+<img src="05-迁迹-软错转硬.png" alt="迁迹">
+<img src="06-核读-册面投影.png" alt="核读">
+</body></html>

@@ -1,0 +1,210 @@
+{
+  "label": "软错连打逻辑6-UI入口对拍",
+  "at": "2026-12-03T02:55:10Z",
+  "base": "http://127.0.0.1:7700/api",
+  "steps": [
+    {
+      "click": "软错读#1",
+      "at": "2026-12-03T02:55:11Z",
+      "status": 200,
+      "receipt": {
+        "media_id": 1,
+        "lba": 6,
+        "phys_no": 6,
+        "generation": 1,
+        "align": "对齐",
+        "kind": "在用",
+        "payload": "主6",
+        "wear": 0,
+        "soft_hits": 1,
+        "result": "软错"
+      }
+    },
+    {
+      "click": "软错读#2",
+      "at": "2026-12-03T02:55:11Z",
+      "status": 200,
+      "receipt": {
+        "media_id": 1,
+        "lba": 6,
+        "phys_no": 6,
+        "generation": 1,
+        "align": "对齐",
+        "kind": "在用",
+        "payload": "主6",
+        "wear": 0,
+        "soft_hits": 2,
+        "result": "软错"
+      }
+    },
+    {
+      "click": "软错读#3",
+      "at": "2026-12-03T02:55:11Z",
+      "status": 200,
+      "receipt": {
+        "media_id": 1,
+        "lba": 6,
+        "phys_no": 6,
+        "generation": 1,
+        "align": "对齐",
+        "kind": "已坏",
+        "payload": "主6",
+        "wear": 0,
+        "soft_hits": 3,
+        "result": "软错转硬"
+      }
+    },
+    {
+      "click": "读出(普通)",
+      "at": "2026-12-03T02:55:11Z",
+      "status": 200,
+      "receipt": {
+        "media_id": 1,
+        "lba": 6,
+        "phys_no": 6,
+        "generation": 1,
+        "align": "对齐",
+        "kind": "已坏",
+        "payload": "主6",
+        "wear": 0,
+        "soft_hits": 3
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "UI-R0-代理链可达且阈值=3",
+      "ok": true,
+      "detail": {
+        "id": 1,
+        "pick": "最小空闲号",
+        "exhausted": "拒写",
+        "soft_limit": 3,
+        "scrub": "入队擦",
+        "wear_limit": 5
+      }
+    },
+    {
+      "id": "UI-R1-构建产物含独立「读出」「软错读」文案",
+      "ok": true,
+      "detail": {
+        "bundle": "index-RQf0e9C_.js",
+        "soft_label": true,
+        "plain_label": true
+      }
+    },
+    {
+      "id": "UI-S1-第1次软错读回执",
+      "ok": true,
+      "detail": {
+        "soft_hits": 1,
+        "kind": "在用",
+        "result": "软错",
+        "phys_no": 6
+      }
+    },
+    {
+      "id": "UI-S2-第2次软错读回执",
+      "ok": true,
+      "detail": {
+        "soft_hits": 2,
+        "kind": "在用",
+        "result": "软错",
+        "phys_no": 6
+      }
+    },
+    {
+      "id": "UI-S3-第3次软错读回执",
+      "ok": true,
+      "detail": {
+        "soft_hits": 3,
+        "kind": "已坏",
+        "result": "软错转硬",
+        "phys_no": 6
+      }
+    },
+    {
+      "id": "UI-S3-达阈后坏块列表经代理回采出现物6(软3)",
+      "ok": true,
+      "detail": [
+        {
+          "id": 3,
+          "media_id": 1,
+          "phys_no": 2,
+          "kind": "已坏",
+          "payload": "旧样2",
+          "wear": 0,
+          "soft_hits": 0
+        },
+        {
+          "id": 7,
+          "media_id": 1,
+          "phys_no": 6,
+          "kind": "已坏",
+          "payload": "主6",
+          "wear": 0,
+          "soft_hits": 3
+        }
+      ]
+    },
+    {
+      "id": "UI-W-磨损页软错列物6抄3",
+      "ok": true,
+      "detail": {
+        "phys_no": 6,
+        "kind": "已坏",
+        "wear": 0,
+        "soft_hits": 3,
+        "payload": "主6",
+        "wear_limit": 5
+      }
+    },
+    {
+      "id": "UI-F-盘面页物6已坏软3逻6",
+      "ok": true,
+      "detail": {
+        "phys_no": 6,
+        "kind": "已坏",
+        "payload": "主6",
+        "wear": 0,
+        "soft_hits": 3,
+        "lba": 6,
+        "align": "对齐",
+        "generation": 1
+      }
+    },
+    {
+      "id": "UI-T-迁迹页出现软错转硬(累计3)",
+      "ok": true,
+      "detail": [
+        {
+          "id": 2,
+          "media_id": 1,
+          "kind": "软错转硬",
+          "lba": 6,
+          "from_phys": 6,
+          "to_phys": null,
+          "detail": "累计3",
+          "at": "2026-12-03T02:55:11Z"
+        }
+      ]
+    },
+    {
+      "id": "UI-A4-普通读落点物6且软计数仍3",
+      "ok": true,
+      "detail": {
+        "media_id": 1,
+        "lba": 6,
+        "phys_no": 6,
+        "generation": 1,
+        "align": "对齐",
+        "kind": "已坏",
+        "payload": "主6",
+        "wear": 0,
+        "soft_hits": 3
+      }
+    }
+  ],
+  "finished_at": "2026-12-03T02:55:11Z",
+  "all_ok": true
+}

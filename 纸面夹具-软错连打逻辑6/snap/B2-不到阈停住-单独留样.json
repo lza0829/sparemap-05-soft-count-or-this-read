@@ -1,0 +1,53 @@
+{
+  "receipt_B2": {
+    "media_id": 1,
+    "lba": 5,
+    "phys_no": 5,
+    "generation": 1,
+    "align": "对齐",
+    "kind": "在用",
+    "payload": "主5",
+    "wear": 0,
+    "soft_hits": 2,
+    "result": "软错"
+  },
+  "face5": {
+    "phys_no": 5,
+    "kind": "在用",
+    "payload": "主5",
+    "wear": 0,
+    "soft_hits": 2,
+    "lba": 5,
+    "align": "对齐",
+    "generation": 1
+  },
+  "wear5": {
+    "phys_no": 5,
+    "kind": "在用",
+    "wear": 0,
+    "soft_hits": 2,
+    "payload": "主5",
+    "wear_limit": 5
+  },
+  "bad_full": [
+    {
+      "id": 3,
+      "media_id": 1,
+      "phys_no": 2,
+      "kind": "已坏",
+      "payload": "旧样2",
+      "wear": 0,
+      "soft_hits": 0
+    },
+    {
+      "id": 7,
+      "media_id": 1,
+      "phys_no": 6,
+      "kind": "已坏",
+      "payload": "主6",
+      "wear": 0,
+      "soft_hits": 3
+    }
+  ],
+  "captured_at": "2026-12-03T02:53:44Z"
+}

@@ -1,0 +1,82 @@
+{
+  "D1_cut_receipt": {
+    "media_id": 1,
+    "lba": 5,
+    "phys_no": 13,
+    "generation": 2,
+    "align": "错位",
+    "kind": "落空",
+    "payload": "",
+    "wear": 0,
+    "soft_hits": 0
+  },
+  "D1_face5": {
+    "phys_no": 5,
+    "kind": "残留",
+    "payload": "半5字节",
+    "wear": 0,
+    "soft_hits": 1,
+    "lba": null,
+    "align": "",
+    "generation": null
+  },
+  "D1_bad": [
+    2,
+    6
+  ],
+  "D2_verify": {
+    "media_id": 1,
+    "lba": 5,
+    "phys_no": 13,
+    "generation": 2,
+    "align": "错位",
+    "kind": "落空",
+    "payload": "",
+    "wear": 0,
+    "soft_hits": 0,
+    "verify": "失败"
+  },
+  "D3_erase": {
+    "id": 1,
+    "media_id": 1,
+    "phys_no": 5,
+    "state": "已擦",
+    "at": "2026-12-03T02:53:47Z"
+  },
+  "D3_face5": {
+    "phys_no": 5,
+    "kind": "备用",
+    "payload": "",
+    "wear": 1,
+    "soft_hits": 0,
+    "lba": null,
+    "align": "",
+    "generation": null
+  },
+  "D4_rewrite_receipt": {
+    "media_id": 1,
+    "lba": 5,
+    "phys_no": 13,
+    "generation": 2,
+    "align": "对齐",
+    "kind": "在用",
+    "payload": "补全5",
+    "wear": 1,
+    "soft_hits": 0
+  },
+  "D4_face5": {
+    "phys_no": 5,
+    "kind": "备用",
+    "payload": "",
+    "wear": 1,
+    "soft_hits": 0,
+    "lba": null,
+    "align": "",
+    "generation": null
+  },
+  "D4_bad": [
+    2,
+    6
+  ],
+  "invariant": "半截失败各窗口：物5 soft<3 且 kind!='已坏' 且坏块列表无物5；计数与坏块列表同账回退。"
+}

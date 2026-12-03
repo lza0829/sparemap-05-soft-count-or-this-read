@@ -1,0 +1,69 @@
+{
+  "口径说明": "达阈瞬间固定截图口径：A3动作回执 + 同窗口坏块全表 + 磨损物6行 + 盘面物6 + 迁迹新增事件",
+  "paper_cell_lian_di2": "物6进入坏块列表时刻",
+  "threshold_side_read": 3,
+  "receipt_A3": {
+    "media_id": 1,
+    "lba": 6,
+    "phys_no": 6,
+    "generation": 1,
+    "align": "对齐",
+    "kind": "已坏",
+    "payload": "主6",
+    "wear": 0,
+    "soft_hits": 3,
+    "result": "软错转硬"
+  },
+  "window_tag": "A3-软错第3次后",
+  "window_captured_at": "2026-12-03T02:52:44Z",
+  "bad_full": [
+    {
+      "id": 3,
+      "media_id": 1,
+      "phys_no": 2,
+      "kind": "已坏",
+      "payload": "旧样2",
+      "wear": 0,
+      "soft_hits": 0
+    },
+    {
+      "id": 7,
+      "media_id": 1,
+      "phys_no": 6,
+      "kind": "已坏",
+      "payload": "主6",
+      "wear": 0,
+      "soft_hits": 3
+    }
+  ],
+  "wear_phys6": {
+    "phys_no": 6,
+    "kind": "已坏",
+    "wear": 0,
+    "soft_hits": 3,
+    "payload": "主6",
+    "wear_limit": 5
+  },
+  "face_phys6": {
+    "phys_no": 6,
+    "kind": "已坏",
+    "payload": "主6",
+    "wear": 0,
+    "soft_hits": 3,
+    "lba": 6,
+    "align": "对齐",
+    "generation": 1
+  },
+  "trail_new": [
+    {
+      "id": 2,
+      "media_id": 1,
+      "kind": "软错转硬",
+      "lba": 6,
+      "from_phys": 6,
+      "to_phys": null,
+      "detail": "累计3",
+      "at": "2026-12-03T02:52:44Z"
+    }
+  ]
+}
